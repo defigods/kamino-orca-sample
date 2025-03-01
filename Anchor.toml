@@ -1,0 +1,36 @@
+[toolchain]
+
+[features]
+seeds = false
+skip-lint = false
+
+[programs.localnet]
+vault = "n6KbozYYRo3swwpaXyxDNTCW71EiaBfDkWjA8RiNiJB"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "Localnet"
+wallet = "/Users/bear/.config/solana/id.json"
+
+[scripts]
+test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
+
+[test.validator]
+bind_address = "127.0.0.1"
+ledger = ".anchor/test-ledger"
+rpc_port = 8899
+slots_per_epoch = "32"
+url = "https://api.mainnet-beta.solana.com"
+
+[[test.genesis]]
+address = "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc"
+program = "dump/whirlpool.so"
+
+[[test.validator.clone]]
+address = "2LecshUwdy9xi7meFgHtFJQNSKk4KdTrcpvaB56dP2NQ"
+# filename = "dump/config.json"
+
+[[test.validator.clone]]
+address = "GBtp54LJqqDSWonLT878KWerkJAYqYq4jasZ1UYs8wfD"
