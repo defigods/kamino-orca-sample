@@ -35,13 +35,13 @@ export const createTokenMintAndAccounts = async (
     6
   );
 
-  const tempA = await getMint(provider.connection, tokenA);
-  const tempB = await getMint(provider.connection, tokenB);
+  const tempA =
+    tokenA.toBuffer().compare(tokenB.toBuffer()) > 0 ? tokenB : tokenA;
+  const tempB =
+    tokenA.toBuffer().compare(tokenB.toBuffer()) > 0 ? tokenA : tokenB;
 
-  let tokenMintA =
-    tempA.address.toBase58() > tempB.address.toBase58() ? tempB : tempA;
-  let tokenMintB =
-    tempA.address.toBase58() > tempB.address.toBase58() ? tempA : tempB;
+  const tokenMintA = await getMint(provider.connection, tempA);
+  const tokenMintB = await getMint(provider.connection, tempB);
 
   let tokenOwnerA = await getOrCreateAssociatedTokenAccount(
     provider.connection,
